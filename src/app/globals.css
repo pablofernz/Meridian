@@ -40,3 +40,10 @@ a {
     color-scheme: dark;
   }
 }
+
+@font-face {
+  font-family: "Avant Garde Gothic";
+  src: url("../../public/Fonts/AvantGardeGothicMedium.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}

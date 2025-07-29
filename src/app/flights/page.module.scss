@@ -1,0 +1,396 @@
+.page {
+  background-color: rgb(247, 247, 242);
+  height: 100svh;
+  width: 100vw;
+  overflow: hidden;
+
+  & > header {
+    height: 90px;
+    width: 100%;
+    // border-bottom: 2px solid rgb(39, 37, 12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 20px;
+
+    & > .logoContainer {
+      height: 100%;
+      width: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      gap: 10px;
+
+      & > p {
+        color: rgb(39, 37, 12);
+        font-size: 25px;
+        font-family: "Avant Garde Gothic";
+        font-weight: 900;
+      }
+    }
+    & > .buttonsContainer {
+      height: 100%;
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+
+      & > button {
+        cursor: pointer;
+        background-color: transparent;
+        border: none;
+        height: 100%;
+        width: fit-content;
+        padding: 0px 20px;
+        color: rgb(39, 37, 12);
+        font-size: 16px;
+        font-family: "Avant Garde Gothic";
+        font-weight: 900;
+        letter-spacing: 2px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & > span {
+          height: 5px;
+          aspect-ratio: 1/1;
+          position: absolute;
+          background-color: rgb(39, 37, 12);
+          margin-bottom: 40px;
+        }
+      }
+    }
+  }
+
+  & > main {
+    height: 100%;
+    width: 100%;
+
+    & > .searchComponent {
+      width: 100%;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: start;
+
+      & > .fromToContainer {
+        height: 100%;
+        width: 35%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & > .ubicationContainer {
+          padding-left: 20px;
+          height: 100%;
+          width: 50%;
+          font-size: 16px;
+          font-family: "Avant Garde Gothic";
+          font-weight: 100;
+          letter-spacing: 2px;
+          display: flex;
+          align-items: start;
+          justify-content: center;
+          flex-direction: column;
+          gap: 2px;
+          position: relative;
+          border-top: 2px solid rgb(188, 187, 182);
+          border-bottom: 2px solid rgb(188, 187, 182);
+
+          & > span {
+            color: rgba(39, 37, 12, 0.685);
+            font-weight: 100;
+            font-size: 14px;
+          }
+
+          & > p {
+            color: rgb(39, 37, 12);
+            font-weight: 900;
+            font-size: 18px;
+          }
+
+          & > .openDropdownButton {
+            position: absolute;
+            height: 50px;
+            width: 50px;
+            right: 0;
+            margin-right: 10px;
+            color: rgba(39, 37, 12, 0.482);
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+
+        & > .invertButton {
+          cursor: pointer;
+          background-color: transparent;
+          border: none;
+          height: 100%;
+          padding: 0;
+          flex-shrink: 0;
+          aspect-ratio: 1/1;
+          border: 2px solid rgb(188, 187, 182);
+          color: rgba(50, 47, 5, 0.838);
+        }
+      }
+      & > .dateContainer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 25%;
+
+        & > button {
+          cursor: pointer;
+          padding-left: 20px;
+          height: 100%;
+          width: 50%;
+          color: rgba(39, 37, 12, 0.583);
+          background-color: transparent;
+          font-size: 16px;
+          font-family: "Avant Garde Gothic";
+          font-weight: 100;
+          letter-spacing: 2px;
+          display: flex;
+          align-items: start;
+          justify-content: center;
+          flex-direction: column;
+          gap: 2px;
+          position: relative;
+          border: 2px solid rgb(188, 187, 182);
+          border-right: none;
+
+          & > span {
+            color: rgba(39, 37, 12, 0.685);
+            font-weight: 100;
+            font-size: 14px;
+          }
+
+          & > p {
+            font-weight: 900;
+            font-size: 18px;
+            color: rgb(39, 37, 12);
+          }
+        }
+      }
+
+      & > .conditions {
+        height: 100%;
+        width: 20%;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+
+        & > .tripTypeContainer {
+          height: 100%;
+          width: 50%;
+          border: 2px solid rgb(188, 187, 182);
+          border-right: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+
+          & > button {
+            cursor: pointer;
+            height: 50%;
+            width: 100%;
+            border-radius: 0px;
+            border: none;
+            background-color: rgb(247, 247, 242);
+            color: rgb(39, 37, 12);
+            font-family: "Avant Garde Gothic";
+            font-weight: 900;
+            letter-spacing: 2px;
+          }
+        }
+        & > .passagersContainer {
+          height: 100%;
+          width: 50%;
+          border: 2px solid rgb(188, 187, 182);
+          border-right: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          color: rgb(39, 37, 12);
+          font-family: "Avant Garde Gothic";
+          font-weight: 900;
+          letter-spacing: 2px;
+
+          & > span {
+            color: rgb(39, 37, 12);
+            font-weight: 900;
+            font-size: 25px;
+          }
+
+          & > p {
+            font-weight: 900;
+            font-size: 14px;
+            color: rgba(39, 37, 12, 0.685);
+          }
+        }
+      }
+
+      & > .searchButton {
+        cursor: pointer;
+        background-color: rgb(39, 37, 12);
+        border: none;
+        height: 100%;
+        width: 20%;
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+        font-family: "Avant Garde Gothic";
+        font-weight: 100;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+    }
+
+    & > .text {
+      width: 100%;
+      height: 50%;
+      border-bottom: 2px solid rgb(188, 187, 182);
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      padding-left: 40px;
+
+      & > p {
+        max-width: 65%;
+        font-size: 8vw;
+        font-family: "Avant Garde Gothic";
+        font-weight: 100;
+        letter-spacing: 2px;
+        color: rgb(39, 37, 12);
+      }
+    }
+    & > .footer {
+      width: 100%;
+      height: calc(50% - 180px);
+      display: flex;
+      align-items: center;
+      justify-content: start;
+
+      & > .destinationSection {
+        height: 100%;
+        width: 25%;
+        object-fit: cover;
+        border-left: 2px solid rgb(188, 187, 182);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        position: relative;
+
+        & > .hotIndicator {
+          position: absolute;
+          top: 0;
+          right: 0;
+          margin: 20px;
+          color: rgb(39, 37, 12);
+        }
+
+        & > button {
+          cursor: pointer;
+          padding-left: 20px;
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: start;
+          height: 25%;
+          width: 100%;
+          background-color: transparent;
+          font-family: "Avant Garde Gothic";
+          font-weight: 100;
+          font-size: 30px;
+          letter-spacing: 2px;
+          color: rgb(39, 37, 12);
+        }
+      }
+
+      & > .imagesSection {
+        height: 100%;
+        width: 50%;
+        border-left: 2px solid rgb(188, 187, 182);
+        position: relative;
+
+        & > img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+        }
+
+        & > p {
+          padding: 10px 20px;
+          position: absolute;
+          right: 0;
+          top: 0;
+          background-color: rgb(247, 247, 242);
+          font-size: 18px;
+          margin: 10px;
+          font-family: "Avant Garde Gothic";
+          font-weight: 100;
+          letter-spacing: 2px;
+          color: rgb(39, 37, 12);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+      }
+
+      & > .shortTextSection {
+        height: 100%;
+        width: 25%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        border-left: 2px solid rgb(188, 187, 182);
+
+        & > p {
+          padding: 20px;
+          font-family: "Avant Garde Gothic";
+          font-weight: 100;
+          font-size: 20px;
+          letter-spacing: 2px;
+          color: rgb(39, 37, 12);
+        }
+
+        & > .airlinesContainer {
+          width: 60%;
+          height: auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+
+          & > .wrapper {
+            height: 40px;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+
+            & > img {
+              filter: saturate(0%) brightness(0%);
+              height: 100%;
+              width: 100%;
+              object-fit: contain;
+            }
+          }
+        }
+      }
+    }
+  }
+}
