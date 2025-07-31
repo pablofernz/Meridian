@@ -1,0 +1,30 @@
+.container {
+  height: 100svh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.598);
+  backdrop-filter: blur(5px);
+  position: fixed;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+
+  & > .calendarContainer {
+    height: fit-content;
+    padding: 20px;
+    background-color: rgb(18, 18, 18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+
+    & > p {
+      color: white;
+      font-family: "Avant Garde Gothic";
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+  }
+}

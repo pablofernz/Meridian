@@ -1,0 +1,62 @@
+$white: rgb(247, 247, 242);
+$dark: rgb(39, 37, 12);
+
+.navbar {
+  height: 70px;
+  width: 100%;
+  // border-bottom: 2px solid $dark;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 20px;
+
+  & > .logoContainer {
+    height: 100%;
+    width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    & > p {
+      color: $dark;
+      font-size: 20px;
+      font-family: "Avant Garde Gothic";
+      font-weight: 900;
+    }
+  }
+  & > .buttonsContainer {
+    height: 100%;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    & > button {
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      height: 100%;
+      width: fit-content;
+      padding: 0px 20px;
+      color: $dark;
+      font-size: 12px;
+      font-family: "Avant Garde Gothic";
+      font-weight: 900;
+      letter-spacing: 2px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      & > span {
+        height: 5px;
+        aspect-ratio: 1/1;
+        position: absolute;
+        background-color: $dark;
+        margin-bottom: 30px;
+      }
+    }
+  }
+}

@@ -29,300 +29,9 @@ $dark: rgb(39, 37, 12);
     z-index: 20;
   }
 
-  & > header {
-    height: 70px;
-    width: 100%;
-    // border-bottom: 2px solid $dark;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0px 20px;
-
-    & > .logoContainer {
-      height: 100%;
-      width: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: start;
-      gap: 10px;
-
-      & > p {
-        color: $dark;
-        font-size: 20px;
-        font-family: "Avant Garde Gothic";
-        font-weight: 900;
-      }
-    }
-    & > .buttonsContainer {
-      height: 100%;
-      width: fit-content;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-
-      & > button {
-        cursor: pointer;
-        background-color: transparent;
-        border: none;
-        height: 100%;
-        width: fit-content;
-        padding: 0px 20px;
-        color: $dark;
-        font-size: 12px;
-        font-family: "Avant Garde Gothic";
-        font-weight: 900;
-        letter-spacing: 2px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        & > span {
-          height: 5px;
-          aspect-ratio: 1/1;
-          position: absolute;
-          background-color: $dark;
-          margin-bottom: 30px;
-        }
-      }
-    }
-  }
-
   & > main {
     height: 100%;
     width: 100%;
-
-    & > .searchComponent {
-      width: 100%;
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: start;
-
-      @include mobile() {
-        flex-direction: column;
-        height: fit-content;
-      }
-
-      & > .fromToContainer {
-        height: 100%;
-        width: 35%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        @include mobile() {
-          height: 70px;
-          width: 100%;
-        }
-
-        & > .ubicationContainer {
-          padding-left: 20px;
-          height: 100%;
-          width: 50%;
-          font-size: 16px;
-          font-family: "Avant Garde Gothic";
-          font-weight: 100;
-          letter-spacing: 2px;
-          display: flex;
-          align-items: start;
-          justify-content: center;
-          flex-direction: column;
-          position: relative;
-          border-top: 2px solid rgb(188, 187, 182);
-          border-bottom: 2px solid rgb(188, 187, 182);
-
-          @include mobile() {
-            height: 70px;
-            width: 100%;
-          }
-
-          & > span {
-            color: rgba(39, 37, 12, 0.491);
-            font-weight: 100;
-            font-size: 10px;
-            font-weight: 900;
-          }
-
-          & > p {
-            color: $dark;
-            font-weight: 900;
-            font-size: 14px;
-          }
-
-          & > .openDropdownButton {
-            position: absolute;
-            height: 40px;
-            width: 40px;
-            right: 0;
-            margin-right: 0px;
-            color: rgba(39, 37, 12, 0.482);
-            cursor: pointer;
-            border: none;
-            background-color: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-          }
-        }
-
-        & > .invertButton {
-          cursor: pointer;
-          background-color: transparent;
-          border: none;
-          height: 100%;
-          padding: 0;
-          flex-shrink: 0;
-          aspect-ratio: 1/1;
-          border: 2px solid rgb(188, 187, 182);
-          color: rgba(50, 47, 5, 0.838);
-        }
-      }
-
-      & > .conditions {
-        height: 100%;
-        width: 20%;
-        display: flex;
-        align-items: center;
-        justify-content: start;
-
-        @include mobile() {
-          height: 70px;
-          width: 100%;
-        }
-
-        & > .tripTypeContainer {
-          height: 100%;
-          width: 50%;
-          border: 2px solid rgb(188, 187, 182);
-          border-right: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-direction: column;
-
-          @include mobile() {
-            border-top: none;
-            border-bottom: none;
-          }
-
-          & > button {
-            cursor: pointer;
-            font-size: 10px;
-            height: 50%;
-            width: 100%;
-            border-radius: 0px;
-            border: none;
-            background-color: $white;
-            color: $dark;
-            font-family: "Avant Garde Gothic";
-            font-weight: 900;
-            letter-spacing: 2px;
-          }
-        }
-
-        & > .passagersContainer {
-          height: 100%;
-          width: 50%;
-          border: 2px solid rgb(188, 187, 182);
-          border-right: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-direction: column;
-          color: $dark;
-          font-family: "Avant Garde Gothic";
-          font-weight: 900;
-          letter-spacing: 2px;
-
-          @include mobile() {
-            border-top: none;
-            border-bottom: none;
-          }
-
-          & > span {
-            color: $dark;
-            font-weight: 900;
-            font-size: 20px;
-          }
-
-          & > p {
-            font-weight: 900;
-            font-size: 10px;
-            color: rgba(39, 37, 12, 0.685);
-          }
-        }
-      }
-
-      & > .dateContainer {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100%;
-        width: 25%;
-
-        @include mobile() {
-          height: 70px;
-          width: 100%;
-        }
-
-        & > button {
-          cursor: pointer;
-          padding-left: 20px;
-          height: 100%;
-          width: 50%;
-          color: rgba(39, 37, 12, 0.583);
-          background-color: transparent;
-          font-family: "Avant Garde Gothic";
-          font-weight: 100;
-          letter-spacing: 2px;
-          display: flex;
-          align-items: start;
-          justify-content: center;
-          flex-direction: column;
-          gap: 2px;
-          position: relative;
-          border: 2px solid rgb(188, 187, 182);
-          border-right: none;
-
-          & > span {
-            color: rgba(39, 37, 12, 0.491);
-            font-weight: 100;
-            font-size: 10px;
-            font-weight: 900;
-          }
-
-          & > p {
-            color: $dark;
-            font-weight: 900;
-            font-size: 14px;
-          }
-        }
-      }
-
-      & > .searchButton {
-        cursor: pointer;
-        background-color: $dark;
-        border: none;
-        height: 100%;
-        width: 20%;
-        color: $white;
-        font-size: 14px;
-        font-family: "Avant Garde Gothic";
-        font-weight: 100;
-        letter-spacing: 2px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-
-        @include mobile() {
-          height: 70px;
-          width: 100%;
-        }
-      }
-    }
 
     & > .text {
       width: 100%;
@@ -379,14 +88,14 @@ $dark: rgb(39, 37, 12);
       height: calc(50% - 140px);
       display: flex;
       align-items: center;
-      justify-content: start;
+      justify-content: flex-start;
 
       @include mobile() {
         flex-direction: column;
       }
 
       & > .destinationSection {
-        border-top: 2px solid rgb(188, 187, 182);
+        border-top: 2px solid $dark;
         height: 100%;
         width: 25%;
         object-fit: cover;
@@ -414,7 +123,7 @@ $dark: rgb(39, 37, 12);
           border: none;
           display: flex;
           align-items: center;
-          justify-content: start;
+          justify-content: flex-start;
           height: 25%;
           width: 100%;
           background-color: transparent;
@@ -431,6 +140,10 @@ $dark: rgb(39, 37, 12);
         }
       }
 
+      .destinationSection:has(button:first-child:hover) {
+        border: none;
+      }
+
       & > .imagesSection {
         height: 100%;
         width: 50%;
@@ -445,6 +158,21 @@ $dark: rgb(39, 37, 12);
           height: 100%;
           width: 100%;
           object-fit: cover;
+          animation: showMore 30s ease-in-out infinite;
+          border: 5px solid $dark;
+          border-bottom: none;
+        }
+
+        @keyframes showMore {
+          0% {
+            object-position: center 100%;
+          }
+          50% {
+            object-position: center 0%;
+          }
+          100% {
+            object-position: center 100%;
+          }
         }
 
         & > p {
@@ -453,9 +181,8 @@ $dark: rgb(39, 37, 12);
           right: 0;
           top: 0;
           background-color: $white;
+          backdrop-filter: blur(10px);
           font-size: 16px;
-          border: 2px solid $dark;
-          box-shadow: 5px 5px 0px $dark;
           margin: 10px;
           font-family: "Avant Garde Gothic";
           font-weight: 100;
@@ -475,7 +202,7 @@ $dark: rgb(39, 37, 12);
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        border-top: 2px solid rgb(188, 187, 182);
+        border-top: 2px solid $dark;
 
         @include mobile() {
           height: 200px;
@@ -504,7 +231,7 @@ $dark: rgb(39, 37, 12);
             width: fit-content;
             display: flex;
             align-items: center;
-            justify-content: start;
+            justify-content: flex-start;
 
             & > img {
               filter: saturate(0%) brightness(0%);
