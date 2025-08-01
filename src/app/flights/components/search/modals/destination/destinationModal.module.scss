@@ -26,7 +26,7 @@ $dark: rgb(39, 37, 12);
 
   & > .modal {
     height: fit-content;
-    width: 500px;
+    width: 600px;
     background-color: rgb(20, 20, 20);
     padding: 10px;
     display: flex;
@@ -97,7 +97,7 @@ $dark: rgb(39, 37, 12);
     }
 
     & > div {
-      height: 220px;
+      height: 300px;
       width: 100%;
       background-color: rgb(29, 29, 29);
       display: flex;
@@ -208,9 +208,8 @@ $dark: rgb(39, 37, 12);
 
         & > p {
           user-select: none;
-          background-color: rgb(28, 28, 28);
-          box-shadow: 0px 0px 30px rgb(28, 28, 28), 0px 0px 30px rgb(28, 28, 28),
-            0px 0px 30px rgb(28, 28, 28);
+          text-shadow: 2px 2px 0px rgb(0, 0, 0);
+          border-radius: 10px;
           padding: 10px;
           font-size: 16px;
           color: rgb(98, 98, 98);
@@ -219,6 +218,10 @@ $dark: rgb(39, 37, 12);
           max-width: 50%;
           text-align: center;
           z-index: 1;
+
+          @include mobile() {
+            max-width: 80%;
+          }
         }
       }
     }

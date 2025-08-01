@@ -1,0 +1,203 @@
+$white: rgb(247, 247, 242);
+$dark: rgb(39, 37, 12);
+$cardBackground: rgb(238, 238, 238);
+
+@mixin mobile {
+  @media (max-width: 370px) {
+    @content;
+  }
+}
+
+.card {
+  flex-shrink: 0;
+  height: 205px;
+  width: 325px;
+  border-radius: 22px;
+  background-color: rgb(29, 29, 29);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+
+  @include mobile() {
+    scale: 0.8;
+  }
+
+  & > .container {
+    height: 200px;
+    width: 320px;
+    border-radius: 20px;
+    background-color: $cardBackground;
+    position: relative;
+
+    & > .worldDotsMap {
+      user-select: none;
+      pointer-events: none;
+      position: absolute;
+      opacity: 0.2;
+    }
+    & > .upperSide {
+      height: 65%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      & > .airline {
+        height: 30%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0px 10px;
+        gap: 10px;
+        color: $dark;
+
+        & > p {
+          color: $dark;
+          font-size: 12px;
+          font-family: "Avant Garde Gothic";
+          opacity: 0.6;
+          font-weight: 900;
+        }
+      }
+
+      & > .flightDestinationData {
+        height: 70%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0px 20px;
+
+        & > .depart,
+        & > .arrival {
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+          flex-direction: column;
+          gap: 0px;
+          height: 100%;
+          width: 33%;
+          font-family: "Avant Garde Gothic";
+
+          & > span {
+            color: $dark;
+            opacity: 0.5;
+            font-size: 12px;
+            font-weight: 900;
+          }
+          & > p {
+            font-size: 25px;
+            font-weight: 900;
+            color: $dark;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            justify-content: center;
+
+            & > span {
+              font-size: 12px;
+              margin-bottom: 2px;
+              letter-spacing: 1px;
+              opacity: 0.5;
+              font-weight: 900;
+            }
+          }
+        }
+
+        & > .time {
+          display: flex;
+          align-items: center;
+          margin-top: 20px;
+          justify-content: flex-start;
+          flex-direction: column;
+          gap: 5px;
+          height: 100%;
+          width: 34%;
+          color: $dark;
+          color: $dark;
+          font-size: 14px;
+          font-family: "Avant Garde Gothic";
+          font-weight: 900;
+        }
+
+        & > .arrival {
+          align-items: flex-end;
+        }
+      }
+    }
+
+    & > .divider {
+      height: 4px;
+      width: 100%;
+      border-bottom: 4px dotted $dark;
+
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      & > .circle1,
+      & > .circle2 {
+        height: 25px;
+        width: 25px;
+        border-radius: 100%;
+        background-color: $white;
+        position: absolute;
+        right: calc(100% - 12.5px);
+        margin-top: 4px;
+        border: 2px solid $dark;
+        z-index: 20;
+      }
+      & > .circle2 {
+        left: calc(100% - 12.5px);
+      }
+
+      // border-bottom: 4px dotted rgb(255, 255, 255);
+    }
+
+    & > .bottomSide {
+      height: calc(35% - 4px);
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px;
+
+      & > p {
+        padding: 5px;
+        font-family: "Avant Garde Gothic";
+        font-weight: 900;
+        font-size: 20px;
+        color: $dark;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+
+        & > span {
+          font-size: 12px;
+          opacity: 0.4;
+          font-weight: 100;
+        }
+      }
+
+      & > button {
+        cursor: pointer;
+        font-family: "Avant Garde Gothic";
+        font-weight: 900;
+        font-size: 10px;
+        color: $white;
+        padding: 10px 25px;
+        background-color: $dark;
+        border: none;
+        border-radius: 10px;
+      }
+    }
+  }
+}

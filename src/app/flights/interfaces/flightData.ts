@@ -1,11 +1,18 @@
 export interface IFlightData {
-  origin: string;
-  destination: string;
-  departure_date: string;
-  return_date?: string;
-  departure_date_string: string;
-  return_date_string?: string;
-  adults: number;
+  origin: {
+    string: string;
+    skyID: string;
+    entityID: string;
+  };
+  destination: {
+    string: string;
+    skyID: string;
+    entityID: string;
+  };
+  date: string;
+  date_string: string;
+  return_date: string;
+  return_date_string: string;
 }
 
 export interface IAirportData {

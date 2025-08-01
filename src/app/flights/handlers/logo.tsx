@@ -1,3 +1,10 @@
+/**
+ * Generates an SVG element for the Meridian logo.
+ * @param {string} width The width of the logo.
+ * @param {string} height The height of the logo.
+ * @param {string} color The color of the logo.
+ * @returns {JSX.Element} The SVG element for the Meridian logo.
+ */
 export const meridianLogo = (width: string, height: string, color: string) => {
   return (
     <svg

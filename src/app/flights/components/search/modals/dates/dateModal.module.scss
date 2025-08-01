@@ -1,3 +1,9 @@
+@mixin mobile {
+  @media (max-width: 400px) {
+    @content;
+  }
+}
+
 .container {
   height: 100svh;
   width: 100vw;
@@ -19,6 +25,13 @@
     justify-content: center;
     flex-direction: column;
     gap: 10px;
+    box-shadow: 10px 10px 0px rgb(41, 41, 41);
+    border: 2px solid rgb(41, 41, 41);
+    border-radius: 20px;
+
+    @include mobile() {
+      scale: 0.85;
+    }
 
     & > p {
       color: white;

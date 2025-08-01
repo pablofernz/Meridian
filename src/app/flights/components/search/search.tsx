@@ -1,40 +1,74 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import style from "./search.module.scss";
 import { AnimatePresence, motion } from "motion/react";
 import DestinationModal from "./modals/destination/destinationModal";
 import { IFlightData } from "../../interfaces/flightData";
 import DateModal from "./modals/dates/dateModal";
-export default function SearchComponent() {
-  // {
-  //   "origin": "BUE",            // Código IATA de origen (Buenos Aires)
-  //   "destination": "NYC",       // Código IATA de destino (New York)
-  //   "departure_date": "2025-08-15",
-  //   "return_date": "2025-08-25",
-  //   "adults": 1,                // Cantidad de pasajeros adultos
-  //   "children": 0,
-  //   "infants": 0,
-  //   "travel_class": "economy",  // economy | business | first
-  //   "currency": "USD",
-  //   "locale": "en-US"
-  // }
+import axios from "axios";
+import { validateFlightData } from "./handlers/flightDataValidator";
+import { toast } from "react-toastify";
+import useViewportWidth from "../../handlers/useViewportWidth";
 
+interface SearchComoponentProps {
+  setAvailableFlights: Dispatch<SetStateAction<any[] | null>>;
+}
+
+/**
+ * SearchComponent allows users to search and select an airport
+ * for either departure or arrival. It fetches airport data based on user
+ * query and displays the results in a modal. Users can select an airport
+ * from the results to update the flight data with the selected airport
+ * information.
+ *
+ * Props:
+ * - setAvailableFlights: Function to update the available flights data state.
+ *
+ * State:
+ * - flightData: The current flight data state.
+ * - tooManyRequestError: If there is an error due to too many requests.
+ * - airportSearchModalOpen: Whether the airport search modal is open.
+ * - dateModalOpen: Whether the date modal is open.
+ * - isOneWayTrip: Whether the trip is one way or not.
+ * - fetchStatus: The status of the flights data fetch operation.
+ * - error: Any error that occurs while fetching the flights data.
+ *
+ * Effects:
+ * - Uses `useOutsideClick` to close the modal when clicking outside of it.
+ *
+ * Returns:
+ * - A portal rendering the modal with search input and airport results.
+ */
+
+export default function SearchComponent({
+  setAvailableFlights,
+}: SearchComoponentProps) {
+  const viewportWidth = useViewportWidth();
   const [flightData, setFlightData] = useState<IFlightData>({
-    origin: "",
-    destination: "",
-    departure_date: "",
-    departure_date_string: "",
+    origin: {
+      string: "",
+      skyID: "",
+      entityID: "",
+    },
+    destination: {
+      string: "",
+      skyID: "",
+      entityID: "",
+    },
+    date: "",
+    date_string: "",
     return_date: "",
     return_date_string: "",
-    adults: 1,
   });
+  const [tooManyRequestError, setTooManyRequestError] = useState(false);
 
   const [airportSearchModalOpen, setAirportSearchModalOpen] = useState<{
     open: boolean;
     mode: "departure" | "arrival" | null;
   }>({
-    open: true,
-    mode: "departure",
+    open: false,
+    mode: null,
   });
 
   const [dateModalOpen, setDateModalOpen] = useState<{
@@ -46,50 +80,111 @@ export default function SearchComponent() {
   });
 
   const [isOneWayTrip, setIsOneWayTrip] = useState<boolean>(false);
+  const [fetchStatus, setFetchStatus] = useState<"notFetched" | "fetching">(
+    "notFetched"
+  );
 
-  //   const notFoundResults = {
-  //   "status": true,
-  //   "timestamp": 1753903062743,
-  //   "data": {
-  //     "context": {
-  //       "status": "incomplete",
-  //       "sessionId": "KLUv_WAuAB0HALZQMyKwqQMMAyQpHoABT5IyxaChtbi9pUwyyeml7BGxN5N-tR0BKQAqACkAzlnYPh9c73ub9YGgMLmMlVtrzD10-Rz81oWM3VEdp6u_A1KgRQNYGCi_-xZbz1HK-rq917bEnj8sKZUK6ICwUZZECplEJBLmnWdp2eNfx-TZ6AHo0rFSVtkIlkWAAYBh2-rSp9xtqN436j4L36nCdHKp7x4QAmkTWJrCsIqEYngrHT_Kl_-R23XhLztqWtv-VcPheCAap1h7c23uSXyuGdN5OykGAKyGdg4FA5C4Cvxa5ZKwhEID",
-  //       "totalResults": 0
-  //     },
-  //     "messages": [],
-  //     "filterStats": {
-  //       "duration": {
-  //         "min": 0,
-  //         "max": 0,
-  //         "multiCityMin": 0,
-  //         "multiCityMax": 0
-  //       },
-  //       "total": 0,
-  //       "hasCityOpenJaw": false,
-  //       "multipleCarriers": {
-  //         "minPrice": "",
-  //         "rawMinPrice": null
-  //       },
-  //       "airports": [],
-  //       "carriers": [],
-  //       "stopPrices": {
-  //         "direct": {
-  //           "isPresent": false
-  //         },
-  //         "one": {
-  //           "isPresent": false
-  //         },
-  //         "twoOrMore": {
-  //           "isPresent": false
-  //         }
-  //       },
-  //       "alliances": []
-  //     },
-  //     "flightsSessionId": "ec3c1ad3-cca6-43bf-8e1d-ed6777a3a651",
-  //     "destinationImageUrl": "https://content.skyscnr.com/m/3719e8f4a5daf43d/original/Flights-Placeholder.jpg",
-  //     "itineraries": []
-  //   }
-  // }
+  const [error, setErrors] = useState<string | null>(null);
+
+  const searchFlightsHandler = async () => {
+    const errors = validateFlightData(flightData, isOneWayTrip);
+
+    if (errors) {
+      toast.error(error);
+      return setErrors(errors);
+    }
+
+    setFetchStatus("fetching");
+    const options = {
+      method: "GET",
+      url: "https://sky-scrapper.p.rapidapi.com/api/v2/flights/searchFlights",
+      params: {
+        originSkyId: flightData.origin.skyID,
+        destinationSkyId: flightData.destination.skyID,
+        originEntityId: flightData.origin.entityID,
+        destinationEntityId: flightData.destination.entityID,
+        cabinClass: "economy",
+        date: flightData.date,
+        sortBy: "best",
+        currency: "USD",
+        sessionId:
+          "KLUv_WAwAAUHACaRMx-ASxvb0TCJHWKrbSFJzWOxqqTtzSXyDwQ6tEMRvGJ9KgArACoAuLyK7pLhsmuJnYYoLAPn0fes_iX3UP3T6OuK7Lmh_6_nfgRaIEYDYBoog9X5dGnn68aYanatKlO_1Y9yTwNCIGwWJhGAsCISSmUyWHb3XFV61_D1cYq_yvFfyl0psxEwDDDwV-aaKvdiyFI5On8UX1NFXkcd3oZACbSaANPQEgvFcthXTtqU3njxVzam5Cg6TRn-Ps31sOPxgCSa1rk4NbfNGXPbsZ8OBACcQz2uQcMbNlzgTEkB",
+        ...(flightData.return_date && { returnDate: flightData.return_date }),
+      },
+      headers: {
+        "x-rapidapi-key": process.env.NEXT_PUBLIC_API_KEY,
+        "x-rapidapi-host": "sky-scrapper.p.rapidapi.com",
+      },
+    };
+    console.log(options);
+
+    try {
+      const response = await axios.request(options);
+      console.log(response);
+
+      if (response.data.data.itineraries.length > 0) {
+        setFetchStatus("notFetched");
+
+        const filteredDataFlights = response.data.data.itineraries.map(
+          (flight: {
+            legs: any[];
+            id: any;
+            price: { raw: any; formatted: any };
+            tags: any;
+          }) => {
+            const leg = flight.legs[0];
+
+            return {
+              id: flight.id,
+              price: {
+                value: flight.price.raw,
+                formatted: flight.price.formatted,
+              },
+              departure: {
+                airportCode: leg.origin.displayCode,
+                city: leg.origin.city,
+                name: leg.origin.name,
+                dateTime: leg.departure,
+              },
+              arrival: {
+                airportCode: leg.destination.displayCode,
+                city: leg.destination.city,
+                name: leg.destination.name,
+                dateTime: leg.arrival,
+              },
+              durationMinutes: leg.durationInMinutes,
+              stops: leg.stopCount,
+              airline: {
+                name: leg.carriers.marketing[0]?.name || "Unknown airline",
+                logo: leg.carriers.marketing[0]?.logoUrl || "",
+              },
+              flightNumber: leg.segments[0]?.flightNumber || "",
+              tags: flight.tags,
+            };
+          }
+        );
+
+        setAvailableFlights(filteredDataFlights);
+      } else {
+        setFetchStatus("notFetched");
+        setAvailableFlights([]);
+      }
+    } catch (error) {
+      console.error(error);
+
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        setTooManyRequestError(true);
+      }
+    }
+  };
+
+  const invertDestinations = () => {
+    setFlightData((prev) => ({
+      ...prev,
+      origin: prev.destination,
+      destination: prev.origin,
+    }));
+  };
 
   return (
     <section className={style.searchComponent}>
@@ -122,10 +217,14 @@ export default function SearchComponent() {
           }
         >
           <span>FROM</span>
-          <p>{flightData.origin || "CHOSE AIRPORT"}</p>
+          <p>
+            {(viewportWidth < 800
+              ? flightData.origin.skyID
+              : flightData.origin.string) || "CHOSE AIRPORT"}
+          </p>
         </button>
 
-        <button className={style.invertButton}>
+        <button className={style.invertButton} onClick={invertDestinations}>
           <svg
             stroke="currentColor"
             fill="none"
@@ -153,7 +252,11 @@ export default function SearchComponent() {
           }
         >
           <span>TO</span>
-          <p>{flightData.destination || "CHOSE AIRPORT"}</p>
+          <p>
+            {(viewportWidth < 800
+              ? flightData.destination.skyID
+              : flightData.destination.string) || "CHOSE AIRPORT"}
+          </p>
         </button>
       </div>
 
@@ -183,19 +286,6 @@ export default function SearchComponent() {
             <span className={style.tripType}>ONE WAY</span>
           </button>
         </div>
-
-        <button
-          className={style.passagersContainer}
-          onClick={() => {
-            setFlightData((prev) => ({
-              ...prev,
-              adults: prev.adults >= 6 ? 1 : prev.adults + 1,
-            }));
-          }}
-        >
-          <span>{flightData.adults}</span>
-          <p>PASSAGERS</p>
-        </button>
       </div>
 
       <div className={style.dateContainer}>
@@ -203,7 +293,7 @@ export default function SearchComponent() {
           onClick={() => setDateModalOpen({ open: true, mode: "depart" })}
         >
           <span>DEPART</span>
-          <p>{flightData.departure_date_string || "SELECT DATE"}</p>
+          <p>{flightData.date_string || "SELECT DATE"}</p>
         </button>
 
         <button
@@ -214,30 +304,41 @@ export default function SearchComponent() {
           onClick={() => setDateModalOpen({ open: true, mode: "return" })}
         >
           <span>{isOneWayTrip && "NO "}RETURN</span>
-          {!isOneWayTrip && <p>{flightData.return_date_string || "SELECT DATE"}</p>}
+          {!isOneWayTrip && (
+            <p>{flightData.return_date_string || "SELECT DATE"}</p>
+          )}
         </button>
       </div>
 
       <button
         className={style.searchButton}
-        onClick={() => console.log(flightData)}
+        onClick={searchFlightsHandler}
+        disabled={tooManyRequestError || fetchStatus === "fetching"}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          strokeWidth="2"
-          stroke="currentColor"
-          height="20"
-          width="20"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-          />
-        </svg>
-        SEARCH FLIGHTS
+        {tooManyRequestError ? (
+          <p>Try later (E429)</p>
+        ) : fetchStatus === "notFetched" ? (
+          <>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="2"
+              stroke="currentColor"
+              height="20"
+              width="20"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+              />
+            </svg>
+            SEARCH FLIGHTS
+          </>
+        ) : (
+          <> SEARCHING</>
+        )}
       </button>
     </section>
   );

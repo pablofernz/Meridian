@@ -1,0 +1,110 @@
+$white: rgb(247, 247, 242);
+$dark: rgb(39, 37, 12);
+
+@mixin mobile {
+  @media (max-width: 500px) {
+    @content;
+  }
+}
+
+@mixin verySmall {
+  @media (max-width: 370px) {
+    @content;
+  }
+}
+
+.container {
+  height: 100svh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.598);
+  backdrop-filter: blur(5px);
+  position: fixed;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+
+  & > .flightsOverviewContainer {
+    height: auto;
+    width: 100%;
+    background-color: $white;
+    border-radius: 30px 30px 0px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    padding-bottom: 10px;
+    position: relative;
+
+    @include mobile() {
+      height: 70svh;
+      flex-direction: column;
+    }
+
+    @include verySmall() {
+      gap: 0px;
+    }
+
+    & > .dot {
+      margin-top: 8px;
+      height: 5px;
+      width: 40px;
+      background-color: $dark;
+      opacity: 0.15;
+      border-radius: 20px;
+      position: absolute;
+      top: 0;
+    }
+    & > p {
+      padding: 20px 0px 0px 10px;
+      font-family: "Avant Garde Gothic";
+      font-weight: 900;
+      font-size: 20px;
+      color: $dark;
+    }
+
+    & > .flightsWrapper {
+      border-radius: 20px;
+      overflow-x: scroll;
+      padding: 0px 10px;
+      padding-bottom: 20px;
+      flex-wrap: nowrap;
+      height: auto;
+      width: calc(100% - 60px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 40px;
+
+      @include mobile() {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      @include verySmall() {
+        gap: 0px;
+      }
+
+      &::-webkit-scrollbar {
+        width: 5px;
+        height: 4px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent; // o cualquier color
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: rgba(33, 33, 33, 0.181); // color del "thumb"
+        border-radius: 4px;
+
+        &:hover {
+          background-color: $dark; // color del "thumb"
+        }
+      }
+    }
+  }
+}

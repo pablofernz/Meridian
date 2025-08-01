@@ -2,7 +2,7 @@ $white: rgb(247, 247, 242);
 $dark: rgb(39, 37, 12);
 
 @mixin mobile {
-  @media (max-width: 500px) {
+  @media (max-width: 800px) {
     @content;
   }
 }
@@ -15,6 +15,10 @@ $dark: rgb(39, 37, 12);
 
   @include mobile() {
     overflow: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
   }
 
   & > .loader {
@@ -32,6 +36,16 @@ $dark: rgb(39, 37, 12);
   & > main {
     height: 100%;
     width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+
+    @include mobile() {
+      justify-content: space-between;
+      flex-direction: column-reverse;
+    }
 
     & > .text {
       width: 100%;
@@ -42,6 +56,11 @@ $dark: rgb(39, 37, 12);
       padding: 0px 50px;
       position: relative;
 
+      @include mobile() {
+        padding: 0px 0px;
+        justify-content: center;
+      }
+
       & > p {
         max-width: 65%;
         font-size: 8vw;
@@ -49,6 +68,12 @@ $dark: rgb(39, 37, 12);
         font-weight: 100;
         letter-spacing: 2px;
         color: $dark;
+
+        @include mobile() {
+          text-align: center;
+          max-width: 80%;
+          font-size: 12vw;
+        }
       }
 
       & > .stickerLayersContainer {
@@ -84,6 +109,7 @@ $dark: rgb(39, 37, 12);
     }
 
     & > .footer {
+      user-select: none;
       width: 100%;
       height: calc(50% - 140px);
       display: flex;
@@ -91,7 +117,7 @@ $dark: rgb(39, 37, 12);
       justify-content: flex-start;
 
       @include mobile() {
-        flex-direction: column;
+        display: none;
       }
 
       & > .destinationSection {
@@ -109,17 +135,7 @@ $dark: rgb(39, 37, 12);
           display: none;
         }
 
-        & > .hotIndicator {
-          position: absolute;
-          top: 0;
-          right: 0;
-          margin: 20px;
-          color: $dark;
-        }
-
-        & > button {
-          cursor: pointer;
-          padding-left: 20px;
+        & > div {
           border: none;
           display: flex;
           align-items: center;
@@ -127,21 +143,32 @@ $dark: rgb(39, 37, 12);
           height: 25%;
           width: 100%;
           background-color: transparent;
-          font-family: "Avant Garde Gothic";
-          font-weight: 100;
-          font-size: 25px;
-          letter-spacing: 2px;
-          color: $dark;
+          position: relative;
 
-          &:hover {
+          & > p {
+            padding-left: 20px;
+            font-family: "Avant Garde Gothic";
+            font-weight: 100;
+            font-size: 25px;
+            letter-spacing: 2px;
+            mix-blend-mode: difference;
+            color: white; // o negro, según lo que quieras que contraste
+            z-index: 2;
+          }
+
+          & > .placeBackground {
+            height: 100%;
+            width: 100%;
+            position: absolute;
             background-color: $dark;
             color: $white;
+            z-index: 0;
           }
         }
       }
 
       .destinationSection:has(button:first-child:hover) {
-        border: none;
+        border-color: $dark;
       }
 
       & > .imagesSection {
@@ -154,7 +181,7 @@ $dark: rgb(39, 37, 12);
           width: 100%;
         }
 
-        & > img {
+        & > picture > img {
           height: 100%;
           width: 100%;
           object-fit: cover;
@@ -226,22 +253,24 @@ $dark: rgb(39, 37, 12);
           justify-content: center;
           overflow: hidden;
 
-          & > .wrapper {
+          & > picture > img {
             height: 30px;
             width: fit-content;
             display: flex;
             align-items: center;
             justify-content: flex-start;
-
-            & > img {
-              filter: saturate(0%) brightness(0%);
-              height: 100%;
-              width: 100%;
-              object-fit: contain;
-            }
+            filter: saturate(0%) brightness(0%);
           }
         }
       }
+    }
+
+    & > .searchResultPage {
+      height: 350px;
+      width: 80%;
+      position: absolute;
+      background-color: rgb(216, 216, 216);
+      bottom: 0;
     }
   }
 }

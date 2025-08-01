@@ -18,39 +18,39 @@ interface DateModalProps {
   setFlightData: React.Dispatch<React.SetStateAction<IFlightData>>;
 }
 
+/**
+ * DateModal component renders a calendar modal for users to select a date.
+ * It handles outside clicks to close the modal.
+ * It also fixes the hydratation issues by checking if the document is defined.
+ * @param {{ close: () => void; mode: "depart" | "return" | null; setFlightData: React.Dispatch<React.SetStateAction<IFlightData>> }} props
+ * @returns a portal with the calendar modal
+ */
+
 export default function DateModal({
   close,
   mode,
-  
   setFlightData,
 }: DateModalProps) {
   const [tempDate, setTempDate] = useState<Dayjs | null>(dayjs());
+  const calendarContainer = useRef<HTMLDivElement | null>(null);
+  const darkTheme = createTheme({ palette: { mode: "dark" } });
 
-  const handlerDateChange = () => {
-    if (tempDate) {
+  useOutsideClick(calendarContainer, close);
+
+  if (typeof document === "undefined") return null;
+
+  const handleDateChange = (newValue: Dayjs | null) => {
+    if (newValue) {
       setFlightData((prev) => ({
         ...prev,
-        [mode === "depart" ? "departure_date" : "return_date"]:
-          tempDate.format("YYYY-MM-DD"),
-        [mode === "depart" ? "departure_date_string" : "return_date_string"]:
-          tempDate.format("MMM DD YYYY"),
+        [mode === "depart" ? "date" : "return_date"]:
+          newValue.format("YYYY-MM-DD"),
+        [mode === "depart" ? "date_string" : "return_date_string"]:
+          newValue.format("MMM DD YYYY"),
       }));
+      close();
     }
-    close();
   };
-
-  const darkTheme = createTheme({
-    palette: {
-      mode: "dark",
-    },
-  });
-  const calendarContainer = useRef<HTMLDivElement | null>(null);
-  useOutsideClick(calendarContainer, () => {
-    close();
-  });
-
-  // Document is not defined - Portal fix error
-  if (typeof document === "undefined") return null;
 
   return ReactDOM.createPortal(
     <motion.div
@@ -71,18 +71,12 @@ export default function DateModal({
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <ThemeProvider theme={darkTheme}>
             <StaticDatePicker
-              displayStaticWrapperAs="mobile"
+              displayStaticWrapperAs="desktop"
               minDate={dayjs()}
-              onChange={(newValue) => setTempDate(newValue)}
-              onAccept={handlerDateChange}
-              slotProps={{
-                actionBar: {
-                  actions: ["accept"], // solo el botón OK
-                },
-              }}
-              slots={{
-                toolbar: () => null,
-              }}
+              onChange={setTempDate}
+              onAccept={() => handleDateChange(tempDate)}
+              slotProps={{ actionBar: { actions: ["accept"] } }}
+              slots={{ toolbar: () => null }}
             />
           </ThemeProvider>
         </LocalizationProvider>
