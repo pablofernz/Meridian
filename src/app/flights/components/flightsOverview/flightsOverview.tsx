@@ -53,7 +53,7 @@ export default function FlightsOverview({
         ref={ref}
       >
         <div className={style.dot}></div>
-        <p>{flightsCountText}</p>
+        <p>{flightsCountText || 0}</p>
         <div className={style.flightsWrapper}>
           {availableFlights?.map((flight, index) => (
             <FlightCard key={index} flightData={flight} />

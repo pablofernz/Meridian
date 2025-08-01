@@ -8,6 +8,7 @@ import { IAirportData, IFlightData } from "@/app/flights/interfaces/flightData";
 import Image from "next/image";
 import axios from "axios";
 import { AxiosResponse } from "axios";
+import InfinityLoader from "../../../loader/loader";
 
 // const results = [
 //   {
@@ -272,13 +273,17 @@ export default function DestinationModal({
                 fill
                 className={style.notFoundImage}
               />
-              <p>
-                {fetchStatus === "notFetched"
-                  ? "SEARCH AN AIRPORT BY NAME OR CITY."
-                  : fetchStatus === "fetching"
-                  ? "SEARCHING FOR AIRPORTS..."
-                  : "NO AIRPORTS FOUND MATCHING YOUR SEARCH."}
-              </p>
+              {fetchStatus === "notFetched" && (
+                <p>SEARCH AN AIRPORT BY NAME OR CITY.</p>
+              )}
+              
+              {fetchStatus === "fetching" && (
+                <InfinityLoader scale="1.2" color="rgba(133, 133, 133, 1)" />
+              )}
+
+              {fetchStatus === "notFound" && (
+                <p>NO AIRPORTS FOUND MATCHING YOUR SEARCH.</p>
+              )}
             </div>
           )}
         </div>

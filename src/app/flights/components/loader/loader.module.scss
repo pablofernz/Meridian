@@ -1,0 +1,37 @@
+$uib-size: 50px;
+// $uib-color: rgb(73, 73, 73);
+$uib-speed: 1.3s;
+$uib-bg-opacity: 0.1;
+
+.container {
+  height: calc($uib-size * (2.1 / 5));
+  width: $uib-size;
+  transform-origin: center;
+  overflow: visible;
+}
+
+.car {
+  fill: none;
+  // stroke: $uib-color;
+  stroke-dasharray: 15, 85;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  animation: travel $uib-speed linear infinite;
+  will-change: stroke-dasharray, stroke-dashoffset;
+  transition: stroke 0.5s ease;
+}
+
+.track {
+  // stroke: $uib-color;
+  opacity: $uib-bg-opacity;
+}
+
+@keyframes travel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 100;
+  }
+}

@@ -10,6 +10,7 @@ import axios from "axios";
 import { validateFlightData } from "./handlers/flightDataValidator";
 import { toast } from "react-toastify";
 import useViewportWidth from "../../handlers/useViewportWidth";
+import InfinityLoader from "../loader/loader";
 
 interface SearchComoponentProps {
   setAvailableFlights: Dispatch<SetStateAction<any[] | null>>;
@@ -337,7 +338,9 @@ export default function SearchComponent({
             SEARCH FLIGHTS
           </>
         ) : (
-          <> SEARCHING</>
+          <>
+            <InfinityLoader scale="1" color="rgb(247, 247, 242)" />
+          </>
         )}
       </button>
     </section>

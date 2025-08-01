@@ -51,15 +51,15 @@ $dark: rgb(40,40,40);
     & > .dot {
       margin-top: 8px;
       height: 5px;
-      width: 40px;
+      width: 50px;
       background-color: $dark;
-      opacity: 0.15;
+      opacity: 0.2;
       border-radius: 20px;
       position: absolute;
       top: 0;
     }
     & > p {
-      padding: 20px 0px 0px 10px;
+      padding: 15px 0px 15px 0px;
       font-family: "Avant Garde Gothic";
       font-weight: 900;
       font-size: 20px;
