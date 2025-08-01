@@ -58,9 +58,9 @@ export default function Home() {
   return (
     <div className={style.page}>
       <motion.div
-        initial={{ y: "-10svh" }}
-        animate={{ y: "-120svh" }}
-        transition={{ duration: 1.5, ease: "anticipate", delay: 1 }}
+        initial={{ y: "-0svh" }}
+        animate={{ y: "-100svh" }}
+        transition={{ duration: 1.5, ease: [0.4, 0, 0.2, 1], delay: 1 }}
         className={style.loader}
       >
         {meridianLogo("100", "100", "rgb(247, 247, 242)")}

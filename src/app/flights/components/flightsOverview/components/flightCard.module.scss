@@ -1,5 +1,5 @@
 $white: rgb(247, 247, 242);
-$dark: rgb(39, 37, 12);
+$dark: rgb(40,40,40);
 $cardBackground: rgb(238, 238, 238);
 
 @mixin mobile {
@@ -23,7 +23,7 @@ $cardBackground: rgb(238, 238, 238);
   user-select: none;
 
   @include mobile() {
-    scale: 0.8;
+    scale: 0.9;
   }
 
   & > .container {

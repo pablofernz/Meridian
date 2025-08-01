@@ -11,7 +11,7 @@ export default function NavBar() {
   return (
     <header className={style.navbar}>
       <div className={style.logoContainer}>
-        {meridianLogo("30", "30", "rgb(39, 37, 12)")}
+        {meridianLogo("30", "30", "rgb(40,40,40)")}
 
         <p>Meridian</p>
       </div>
