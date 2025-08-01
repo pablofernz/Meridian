@@ -25,6 +25,7 @@ $dark: rgb(40, 40, 40);
   }
 
   & > .modal {
+    border-radius: 20px;
     height: fit-content;
     width: 600px;
     background-color: rgb(20, 20, 20);
@@ -41,8 +42,9 @@ $dark: rgb(40, 40, 40);
     }
 
     & > header {
+      border-radius: 10px;
       padding: 5px;
-      height: 45px;
+      height: 50px;
       width: 100%;
       background-color: rgb(41, 41, 41);
       position: relative;
@@ -80,6 +82,7 @@ $dark: rgb(40, 40, 40);
       }
 
       & > button {
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -97,6 +100,7 @@ $dark: rgb(40, 40, 40);
     }
 
     & > div {
+      border-radius: 10px;
       height: 300px;
       width: 100%;
       background-color: rgb(29, 29, 29);
@@ -124,6 +128,7 @@ $dark: rgb(40, 40, 40);
       }
 
       & > .airportContainer {
+        border-radius: 2px;
         border: none;
         cursor: pointer;
         height: 60px;

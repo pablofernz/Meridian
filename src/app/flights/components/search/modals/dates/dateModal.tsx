@@ -67,7 +67,7 @@ export default function DateModal({
         className={style.calendarContainer}
         ref={calendarContainer}
       >
-        <p>SELECT DEPART DATE</p>
+        <p>SELECT {mode === "return" ? "RETURN" : "DEPART"} DATE</p>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <ThemeProvider theme={darkTheme}>
             <StaticDatePicker
